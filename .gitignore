@@ -1,0 +1,42 @@
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs/temp
+*.log
+/tmp/
+
+# Local DBs
+*.db
+*.sqlite
+*.sqlite3
+
+# Build outputs
+**/target/
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/node_modules/
+
+# Flutter/mobile generated
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Pods/
+mobile/macos/Flutter/ephemeral/
+
+# Keep empty dirs tracked
+!desktop/.gitkeep
