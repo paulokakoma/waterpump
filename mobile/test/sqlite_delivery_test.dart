@@ -5,7 +5,6 @@ import 'package:waterpump_driver/data/local/delivery_local_dao.dart';
 import 'package:waterpump_driver/data/local/sync_queue_dao.dart';
 import 'package:waterpump_driver/models/delivery.dart';
 import 'package:waterpump_driver/models/sync_event.dart';
-import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
 
 void main() {

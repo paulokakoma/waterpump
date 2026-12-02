@@ -14,7 +14,7 @@ class AppDatabase {
 
   Future<Database> _open() async {
     final path = join(await getDatabasesPath(), AppConstants.dbName);
-    return openDatabase(path, version: AppConstants.dbVersion, onCreate: _create, onConfigure: (db) async {
+    return openDatabase(path, version: 2, onCreate: _create, onUpgrade: _upgrade, onConfigure: (db) async {
       await db.execute('PRAGMA foreign_keys = ON');
     });
   }
@@ -24,6 +24,7 @@ class AppDatabase {
       CREATE TABLE deliveries (
         id TEXT PRIMARY KEY,
         order_id TEXT,
+        customer_id TEXT,
         driver_id TEXT,
         driver_name TEXT,
         status TEXT NOT NULL,
@@ -37,6 +38,8 @@ class AppDatabase {
         address TEXT,
         latitude REAL,
         longitude REAL,
+        total_amount REAL,
+        items_json TEXT,
         sync_status TEXT NOT NULL DEFAULT 'synced',
         local_updated_at TEXT,
         version INTEGER NOT NULL DEFAULT 0
@@ -77,6 +80,14 @@ class AppDatabase {
         updated_at TEXT NOT NULL
       )
     ''');
+  }
+
+  Future<void> _upgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('ALTER TABLE deliveries ADD COLUMN customer_id TEXT');
+      await db.execute('ALTER TABLE deliveries ADD COLUMN total_amount REAL');
+      await db.execute('ALTER TABLE deliveries ADD COLUMN items_json TEXT');
+    }
   }
 
   Future<void> close() async {

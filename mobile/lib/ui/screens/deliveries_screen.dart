@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../models/delivery.dart';
 import '../../providers/delivery_provider.dart';
 import '../../providers/sync_provider.dart';
+import 'delivery_detail_screen.dart';
 
 class DeliveriesScreen extends StatelessWidget {
   const DeliveriesScreen({super.key});
@@ -28,9 +29,10 @@ class DeliveriesScreen extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: ListTile(
+            onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => DeliveryDetailScreen(delivery: d))),
             leading: CircleAvatar(backgroundColor: _statusColor(d.status), child: const Icon(Icons.local_shipping, color: Colors.white)),
             title: Text(d.customerName ?? 'Pedido ${d.orderId ?? d.id.substring(0, 8)}'),
-            subtitle: Text('${d.status} • ${d.address ?? d.customerPhone ?? ''}\nSync: ${d.syncStatus}'),
+            subtitle: Text('${d.status} • ${d.address ?? d.customerPhone ?? ''}\nTotal: ${d.totalAmount?.toStringAsFixed(2) ?? '-'} • Sync: ${d.syncStatus}'),
             isThreeLine: true,
             trailing: PopupMenuButton<String>(
               onSelected: (v) async {
@@ -64,7 +66,9 @@ class DeliveriesScreen extends StatelessWidget {
       actions: [TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')), FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Confirmar'))],
     ));
     if (ok == true && context.mounted) {
-      await context.read<DeliveryProvider>().markDelivered(d, mode: context.read<SyncProvider>().mode, notes: notes.text, returned: int.tryParse(ret.text) ?? 0, damaged: int.tryParse(dam.text) ?? 0);
+      final dp = context.read<DeliveryProvider>();
+      final mode = context.read<SyncProvider>().mode;
+      await dp.markDelivered(d, mode: mode, notes: notes.text, returned: int.tryParse(ret.text) ?? 0, damaged: int.tryParse(dam.text) ?? 0);
     }
   }
 }
